@@ -1,0 +1,11 @@
+{
+  "entryPoints": [
+    "src/index.ts"
+  ],
+  "out": "site/api",
+  "tsconfig": "tsconfig.esm.json",
+  "name": "DCP-JS API",
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeInternal": true
+}

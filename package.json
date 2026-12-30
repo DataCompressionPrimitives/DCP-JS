@@ -1,0 +1,75 @@
+{
+  "name": "dcp-js",
+  "version": "0.1.0",
+  "description": "Data Compression Primitives (DCP) for JavaScript and TypeScript",
+  "keywords": [
+    "compression",
+    "codec",
+    "huffman",
+    "arithmetic-coding",
+    "typescript",
+    "browser",
+    "deno",
+    "bun"
+  ],
+  "license": "MIT",
+  "author": "DataCompressionPrimitives",
+  "homepage": "https://datacompressionprimitives.github.io/DCP-JS/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DataCompressionPrimitives/DCP-JS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DataCompressionPrimitives/DCP-JS/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "browser": "./dist/esm/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "browser": "./dist/esm/index.js",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsc -p tsconfig.types.json && node scripts/finish-build.mjs && rollup -c",
+    "test": "npm run build && node --test",
+    "test:coverage": "npm run build && c8 node --test",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit",
+    "prepack": "npm run build",
+    "pack:github": "npm run build && node scripts/stage-github-package.mjs",
+    "docs:api": "typedoc --options typedoc.json",
+    "docs:site": "npm run build && npm run docs:api && node scripts/copy-umd-to-site.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "c8": "^12.0.0",
+    "rollup": "^4.0.0",
+    "typedoc": "^0.28.20",
+    "typescript": "^5.7.0"
+  },
+  "browserslist": [
+    "ie 11",
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions"
+  ]
+}

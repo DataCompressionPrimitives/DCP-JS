@@ -1,0 +1,58 @@
+﻿name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    name: Test, pack and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+      - name: Pack npm tarball and browser bundle
+        run: |
+          npm pack
+          cp dist/umd/dcp.js dcp.js
+          cp dist/umd/dcp.js.map dcp.js.map
+          sha256sum dcp-js-*.tgz dcp.js dcp.js.map > checksums.txt
+      - name: Publish to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/stage-github-package.mjs
+          VERSION=$(node -p "require('./build/github-package/package.json').version")
+          cd build/github-package
+          if npm view "@DataCompressionPrimitives/dcp-js@${VERSION}" version >/dev/null 2>&1; then
+            echo "@DataCompressionPrimitives/dcp-js@${VERSION} already published; skipping"
+          else
+            npm publish --ignore-scripts
+          fi
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dcp-js-*.tgz
+            dcp.js
+            dcp.js.map
+            checksums.txt
+          generate_release_notes: true
+          overwrite_files: true
