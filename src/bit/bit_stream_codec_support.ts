@@ -4,6 +4,10 @@ import { Bit } from "../bit/bit.js";
 import { BitInputStream } from "../io/bit_input_stream.js";
 import { BitOutputStream } from "../io/bit_output_stream.js";
 import { SAFE_INTEGER_BITS, UnsignedInteger } from "../primitives/unsigned_integer.js";
+import { Integer } from "../primitives/integer.js";
+import { BigUnsignedInteger } from "../primitives/big_unsigned_integer.js";
+import { BigInteger } from "../primitives/big_integer.js";
+import { Decimal } from "../primitives/decimal.js";
 
 /** Read an unsigned fixed-width bit pattern into a JavaScript number (up to 53 bits). */
 export function readUnsignedLong(bitInputStream: BitInputStream, sizeInBits: number): number {
@@ -144,6 +148,100 @@ export function validateIndexRange(start: number, length: number, size: number, 
   if (start < 0 || length < 0 || start + length > size) {
     throw new IndexOutOfBoundsError("Invalid " + label + " range.");
   }
+}
+
+
+/** Writes a signed integer using sign-magnitude representation. */
+export function writeSigned(bitOutputStream: BitOutputStream, value: number, sizeInBits: number): void {
+  if (sizeInBits <= SAFE_INTEGER_BITS + 1) {
+    new Integer(value, sizeInBits).writeTo(bitOutputStream);
+  } else {
+    new BigInteger(value, sizeInBits).writeTo(bitOutputStream);
+  }
+}
+
+/** Reads a signed integer using sign-magnitude representation. */
+export function readSigned(bitInputStream: BitInputStream, sizeInBits: number): number {
+  if (sizeInBits <= SAFE_INTEGER_BITS + 1) {
+    return new Integer(sizeInBits).readFrom(bitInputStream).value();
+  }
+  return new BigInteger(sizeInBits).readFrom(bitInputStream).toNumber();
+}
+
+/** Validates a fixed-width bit count. */
+export function validateFixedWidth(width: number): void {
+  if (width < 0 || width > BITS_IN_A_LONG || Math.floor(width) !== width) {
+    throw new InvalidArgumentError("Fixed width must be in range 0-" + BITS_IN_A_LONG + ". Width: " + width);
+  }
+}
+
+/** Writes one value in a fixed-width unsigned field (0-64 bits). */
+export function writeFixedWidth(bitOutputStream: BitOutputStream, value: number, width: number): void {
+  validateFixedWidth(width);
+  if (width <= SAFE_INTEGER_BITS) {
+    writeUnsignedLong(bitOutputStream, value, width);
+  } else {
+    new BigUnsignedInteger(value, width).writeTo(bitOutputStream);
+  }
+}
+
+/** Reads one value from a fixed-width unsigned field (0-64 bits). */
+export function readFixedWidth(bitInputStream: BitInputStream, width: number): number {
+  validateFixedWidth(width);
+  if (width <= SAFE_INTEGER_BITS) {
+    return readUnsignedLong(bitInputStream, width);
+  }
+  return new BigUnsignedInteger(width).readFrom(bitInputStream).toNumber();
+}
+
+/** Writes an array of fixed-width unsigned values. */
+export function writeFixedWidthValues(bitOutputStream: BitOutputStream, values: ArrayLike<number>, offset: number, count: number, width: number): void {
+  validateFixedWidth(width);
+  validateRange(values, offset, count);
+  for (let index = 0; index < count; index++) {
+    writeFixedWidth(bitOutputStream, values[offset + index], width);
+  }
+}
+
+/** Reads an array of fixed-width unsigned values. */
+export function readFixedWidthValues(bitInputStream: BitInputStream, count: number, width: number): number[] {
+  if (count < 0) throw new InvalidArgumentError("Negative value count: " + count);
+  validateFixedWidth(width);
+  const values: number[] = [];
+  for (let index = 0; index < count; index++) {
+    values.push(readFixedWidth(bitInputStream, width));
+  }
+  return values;
+}
+
+/** Writes a double using the DCP Decimal primitive. */
+export function writeDouble(bitOutputStream: BitOutputStream, value: number): void {
+  new Decimal(value).writeTo(bitOutputStream);
+}
+
+/** Reads a double using the DCP Decimal primitive. */
+export function readDouble(bitInputStream: BitInputStream): number {
+  return new Decimal().readFrom(bitInputStream).doubleValue();
+}
+
+/** Writes a framed array of doubles (32-bit count prefix). */
+export function writeDoubles(bitOutputStream: BitOutputStream, values: ArrayLike<number> | null | undefined): void {
+  if (values === null || values === undefined) throw new InvalidArgumentError("Values must not be null.");
+  writeInt(bitOutputStream, values.length);
+  for (let index = 0; index < values.length; index++) {
+    writeDouble(bitOutputStream, values[index]);
+  }
+}
+
+/** Reads a framed array of doubles (32-bit count prefix). */
+export function readDoubles(bitInputStream: BitInputStream): number[] {
+  const count = readInt(bitInputStream);
+  if (count < 0) throw new InvalidArgumentError("Negative value count: " + count);
+  const values: number[] = [];
+  for (let index = 0; index < count; index++) {
+    values.push(readDouble(bitInputStream));
+  }
+  return values;
 }
 
 export { BITS_IN_A_BYTE };

@@ -23,6 +23,7 @@ GitHub Releases. The package is licensed under the MIT License.
 | JavaScript/TypeScript | [DCP-JS](https://github.com/DataCompressionPrimitives/DCP-JS) | GitHub Releases / GitHub Packages | `dcp-js` (tarball) or `@DataCompressionPrimitives/dcp-js` (GitHub Packages) |
 
 [Documentation site](https://datacompressionprimitives.github.io/DCP-JS/) |
+[Developing](DEVELOP.md) |
 [Installing](site/install.md) | [Developing](site/develop.md) |
 [Implementations](site/implementations.md) | [API Reference](https://datacompressionprimitives.github.io/DCP-JS/api/)
 
@@ -94,8 +95,8 @@ Each release attaches `dcp-js-<version>.tgz`, `dcp.js` (ES5 UMD browser bundle),
 `dcp.js.map` and `checksums.txt`:
 
 ```sh
-npm install https://github.com/DataCompressionPrimitives/DCP-JS/releases/download/v0.1.0/dcp-js-0.1.0.tgz
-# or download and: npm install ./dcp-js-0.1.0.tgz
+npm install https://github.com/DataCompressionPrimitives/DCP-JS/releases/download/v0.2.0/dcp-js-0.2.0.tgz
+# or download and: npm install ./dcp-js-0.2.0.tgz
 ```
 
 Release tarballs keep the unscoped package name `dcp-js`; GitHub Packages
@@ -106,8 +107,8 @@ installs use the scoped name `@DataCompressionPrimitives/dcp-js`.
 ```sh
 npm ci
 npm run build             # dist/esm, dist/cjs, dist/umd/dcp.js, dist/types
-npm pack                  # creates dcp-js-0.1.0.tgz
-npm install ./dcp-js-0.1.0.tgz
+npm pack                  # creates dcp-js-0.2.0.tgz
+npm install ./dcp-js-0.2.0.tgz
 npm run pack:github       # stages @DataCompressionPrimitives/dcp-js in build/github-package
 ```
 
@@ -196,8 +197,33 @@ The build always compiles with `target: ES5` and the ES5 standard library, so no
 ES2015+ runtime feature can leak into the legacy bundle. Tests cover Node ESM,
 Node CommonJS, and the UMD browser global in a clean `vm` context. The coverage
 gate requires at least 97% lines, 94% branches, 97% functions, and 97%
-statements; current coverage is 97.58% lines and 94.98% branches across 21
-tests. Remaining uncovered statements are defensive error paths.
+statements; current coverage is 97.12% lines, 95.06% branches and 97.09%
+functions across 214 tests. Remaining uncovered statements are defensive error
+paths.
+
+## Current scope
+
+The full DCP library surface from the Java reference is implemented in
+TypeScript:
+
+- **Core and I/O:** bit/stream contracts, `Bit`, `BitBuffer`, byte-array, mock
+  and channel streams, metrics, errors, `ProgressiveHint`, `SeekableChunkCodec`
+- **Primitives:** all fixed/variable integer codes, `Decimal`, `BigDecimal`,
+  `BigInteger`, `BigUnsignedInteger`, `BoldiVignaInteger`
+- **Entropy:** adaptive frequency models, ANS tables, arithmetic coding engine,
+  latent entropy models, hyperprior and latent residual codec
+- **Statistical codecs:** Huffman family, Shannon-Fano, Tunstall, BWT, token
+  arithmetic, arithmetic/range, ANS/tANS, ACB, CABAC, DMC, CTW, PPM and N-gram
+- **Dictionary/columnar codecs:** RLE, MTF, BPE, LZ/LZW, Snappy, Zstandard,
+  Brotli, Delta, ALP, FSST, frame-of-reference, byte-stream split, Roaring
+  bitmap, RFC 9842 DCB/DCZ shared-dictionary transport and symbol codecs
+  (Morse, Smaz, Varicode, variable-name)
+- **Containers and transforms:** arrays, maps/objects, iterators, symbols/tries,
+  succinct structures, transforms, CRC and SHA-256
+- **Domain packages:** signal, lossy, specialized, graphics, video, audio and
+  radio primitives
+
+Fixture-backed examples and the public fixture set are the next porting phase.
 
 ## Releases
 

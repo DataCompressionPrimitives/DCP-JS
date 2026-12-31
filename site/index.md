@@ -81,10 +81,13 @@ hosted on this documentation site:
 
 ## Current scope
 
-The repository currently implements the core bit/stream layer, `UnsignedInteger`
-and `HuffmanCodec`. The remaining primitives, entropy, codecs, containers and
-domain packages are being ported from the Java reference implementation; see
-[Implementations](implementations.html) for the live status table.
+All library packages from the Java reference are implemented: core bit/stream
+I/O, all integer/decimal/big-integer primitives, entropy models, statistical
+and dictionary/columnar codecs, containers, symbols, succinct structures,
+transforms, integrity and the signal, lossy, specialized, graphics, video,
+audio and radio domain packages. Fixture-backed examples and the public
+dataset fixture set are the next porting phase; see
+[Implementations](implementations.html) for the status table.
 
 ## License
 

@@ -37,7 +37,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node scripts/stage-github-package.mjs
+          node build/scripts/stage-github-package.js
           VERSION=$(node -p "require('./build/github-package/package.json').version")
           cd build/github-package
           if npm view "@DataCompressionPrimitives/dcp-js@${VERSION}" version >/dev/null 2>&1; then

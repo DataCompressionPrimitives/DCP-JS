@@ -9,14 +9,19 @@ This page tracks the current status; the public API is exported from the
 package root and documented in the [API Reference](api/).
 
 | Area | Status | Notes |
-|---|---|---|
-| Core bit streams | Implemented | `Bit`, `BitBuffer`, `BitStreamMetrics`, byte-array and mock streams, errors |
+|---|---|---|---|
+| Core bit streams and I/O | Implemented | `Bit`, `BitBuffer`, metrics, byte-array/mock/channel streams, `SeekableChunkCodec`, errors |
 | Core contracts | Implemented | `BitStreamCodec`, `BitStreamSerializable`, `ProgressiveHint` |
-| Fixed-width integers | Partial | `UnsignedInteger` and `BitStreamCodecSupport` helpers (safe-integer widths) |
-| Prefix codecs | Partial | `HuffmanCodec`, `PrefixCodecSupport`, `PrefixNode` |
-| Variable-length integers | Planned | Elias, Golomb, Rice, Exponential Golomb, Fibonacci, Even-Rodeh, Levenshtein, Comma, Taboo, Escape, StartStop, Varint, Base-128, big integers |
-| Statistical codecs | Planned | Canonical/adaptive Huffman, Shannon-Fano, Tunstall, Arithmetic, Range, ANS/tANS, ACB, CABAC, DMC, CTW, PPM, N-gram |
-| Dictionary codecs | Planned | RLE, MTF, BPE, LZ77, LZW, Snappy, Zstandard, Brotli, BWT, Delta, ALP, FSST, Roaring |
-| Containers and serializers | Planned | Arrays, sparse arrays, maps, objects, iterators, symbols, tries, succinct structures |
-| Domain primitives | Planned | Entropy, integrity, transforms, signal, lossy, specialized, graphics, video, audio, radio |
-| Runtime compatibility | Implemented | Node 18–26, Bun, Deno, ES5 UMD browsers, ESM and CommonJS |
+| Utilities | Implemented | Numeric helpers, `EntropyUtil`, `BitUtil`, `ZigZagUtil`, `Mix64Util` |
+| Fixed-width integers | Implemented | `UnsignedInteger`, `Integer`, `VarUnsignedInteger`, `BitStreamCodecSupport` |
+| Decimal and big integers | Implemented | `Decimal`, `BigDecimal`, `BigInteger`, `BigUnsignedInteger` (pure-JS arbitrary precision bits) |
+| Variable-length integers | Implemented | Boolean, Boldi-Vigna, Elias Delta/Gamma/Omega, Golomb, Gamma Golomb, Rice, Exponential Golomb, Fibonacci, Even-Rodeh, Levenshtein, Comma, Taboo, Escape, Start-Stop, Adaptive Rice, Unary, Base-128 |
+| Entropy models | Implemented | Adaptive frequency model, ANS frequency table, arithmetic engine, latent entropy models and residual codec |
+| Statistical codecs | Implemented | Huffman, canonical/adaptive Huffman, Shannon-Fano, Tunstall, BWT, token arithmetic, arithmetic/range, ANS, interleaved ANS, tANS, ACB, CABAC, DMC, CTW, PPM, N-gram |
+| Dictionary/columnar codecs | Implemented | RLE, MTF, BPE, LZ77/LZ, LZW, Snappy, Zstandard, Brotli, Delta, ALP, FSST, FOR, byte-stream split, Roaring, DCB/DCZ, shared-dictionary transport, Morse, Smaz, Varicode, variable-name |
+| Containers and serializers | Implemented | Arrays, maps/objects, iterators, symbols/tries, `SymbolTable`, `SymbolSequenceCodec` |
+| Succinct and transforms | Implemented | Rank/select bit vector, wavelet tree, compressed queries, chained codecs, transform graphs |
+| Integrity | Implemented | Configurable CRC and SHA-256 |
+| Domain primitives | Implemented | Signal transforms, lossy, specialized, graphics, video, audio and radio |
+| Runtime compatibility | Implemented | Node 18?26, Bun, Deno, ES5 UMD browsers, ESM and CommonJS |
+| Fixture-backed examples | Planned | Port Java example workflows and public dataset fixtures |

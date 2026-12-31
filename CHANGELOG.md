@@ -4,9 +4,43 @@ All notable changes to DCP-JS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [0.2.0] - 2026
 
 ### Added
+- Complete TypeScript port of the remaining DCP library surface: entropy
+  models, all statistical and dictionary/columnar codecs, containers,
+  symbols/tries, succinct structures, transforms, integrity and the signal,
+  lossy, specialized, graphics, video, audio and radio packages.
+- Missing library classes: Morse/Smaz/Varicode/VariableName codecs,
+  `BoldiVignaInteger`, `SeekableChunkCodec`, and runtime-neutral
+  `ChannelBitInputStream`/`ChannelBitOutputStream` adapters.
+- `Mix64Util` exact pure-JS 64-bit helpers with no native `BigInt` dependency.
+- All `scripts/` and `test/` sources are now TypeScript compiled to
+  `build/scripts` and `build/test`; `rollup.config.ts` moved under `scripts/`.
+- 214 tests at 97.12% lines, 95.06% branches and 97.09% functions coverage.
+- Sizeable test coverage for Java wire-format vectors across entropy, codecs,
+  containers and all domain packages.
+
+### Changed
+- README, DEVELOP, CHANGELOG and documentation site updated to describe the
+  full library surface, TypeScript-only tooling, and the develop-first release
+  workflow (`develop` ? validated build ? squash/version ? `develop`/`main` ?
+  release tag).
+- `github-pages` environment now allows `v*.*.*` tag deployments; Pages deploys
+  from `main` and tags.
+
+### Fixed
+- TypeScript test compilation now rewrites relative `dist` imports for the
+  compiled test output; runtime smoke tests run as TypeScript on Bun/Deno and
+  compiled JavaScript on Node.
+
+
+### Added
+- Phase 1: all non-decimal integer primitives, `Decimal`/`BigDecimal`/
+  `BigInteger`/`BigUnsignedInteger`, `EntropyUtil`, `BitUtil`, `ZigZagUtil`,
+  numeric helpers and expanded `BitStreamCodecSupport` helpers.
+- Expanded test suite to 68 tests; coverage is now 98.92% lines / 98.07%
+  branches with the existing 97/94 gate.
 - GitHub Packages npm publication as `@DataCompressionPrimitives/dcp-js`
   (`npm.pkg.github.com`) via the release workflow, alongside the unscoped
   npm-compatible release tarball.
