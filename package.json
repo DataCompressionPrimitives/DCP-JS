@@ -1,6 +1,6 @@
 {
   "name": "dcp-js",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Data Compression Primitives (DCP) for JavaScript and TypeScript",
   "keywords": [
     "compression",
@@ -49,7 +49,7 @@
   },
   "scripts": {
     "clean": "node build/scripts/clean.js",
-    "build": "npm run build:scripts && node build/scripts/clean.js && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsc -p tsconfig.types.json && node build/scripts/finish-build.js && rollup -c build/scripts/rollup.config.js",
+    "build": "npm run build:scripts && node build/scripts/clean.js && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsc -p tsconfig.types.json && tsc -p tsconfig.examples.json && node build/scripts/finish-build.js && rollup -c build/scripts/rollup.config.js",
     "test": "npm run build && npm run test:compile && node build/scripts/run-tests.js",
     "test:coverage": "npm run build && npm run test:compile && c8 node build/scripts/run-tests.js",
     "typecheck": "tsc -p tsconfig.esm.json --noEmit",

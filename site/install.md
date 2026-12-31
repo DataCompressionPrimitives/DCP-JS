@@ -57,13 +57,13 @@ const compressed: Uint8Array = new HuffmanCodec().encode("compression primitives
 Every release attaches `dcp-js-<version>.tgz` and `checksums.txt`:
 
 ```sh
-npm install https://github.com/DataCompressionPrimitives/DCP-JS/releases/download/v0.2.0/dcp-js-0.2.0.tgz
+npm install https://github.com/DataCompressionPrimitives/DCP-JS/releases/download/v0.3.0/dcp-js-0.3.0.tgz
 ```
 
 Or download the asset and install it locally:
 
 ```sh
-npm install ./dcp-js-0.2.0.tgz
+npm install ./dcp-js-0.3.0.tgz
 ```
 
 Release tarballs keep the unscoped package name `dcp-js`; GitHub Packages
@@ -91,8 +91,8 @@ copy `dist/esm` from a local build.
 ```sh
 npm ci
 npm run build       # dist/esm, dist/cjs, dist/umd and dist/types
-npm pack            # creates dcp-js-0.2.0.tgz
-npm install ./dcp-js-0.2.0.tgz
+npm pack            # creates dcp-js-0.3.0.tgz
+npm install ./dcp-js-0.3.0.tgz
 ```
 
 `npm run pack:github` builds and stages the scoped package in
@@ -126,5 +126,5 @@ The staged package is named `@DataCompressionPrimitives/dcp-js` and its
 npm run build
 npm test
 npm run test:coverage
-tar -tzf dcp-js-0.2.0.tgz | head
+tar -tzf dcp-js-0.3.0.tgz | head
 ```

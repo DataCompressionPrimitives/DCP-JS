@@ -43,7 +43,7 @@ src/graphics/     Morton3D, quaternions, octahedral normals, splats, meshes
 src/video/        temporal latent conditioning and film-grain side channel
 src/audio/        factorized/semantic RVQ and sinusoidal vocoder
 src/radio/        APRS Base-91, FT8 CRC/LDPC and XOR fountain coding
-examples/         runnable examples and fixture-backed tests (planned)
+examples/         runnable examples, fixtures and fixture-backed tests
 site/             GitHub Pages documentation and TypeDoc API output
 scripts/          build, staging and documentation helpers
 test/             Node test-runner tests (ESM, CJS, UMD, runtime smoke)
@@ -60,7 +60,7 @@ npm run typecheck
 npm run docs:site         # TypeDoc API + UMD bundle for the Pages site
 ```
 
-Current coverage is 97.12% lines, 95.06% branches and 97.09% functions across 214 tests. Tests cover Node ESM,
+Current coverage is 97.15% lines, 95.18% branches and 97.25% functions across 250 tests. Tests cover Node ESM,
 CommonJS, the UMD browser global in a clean `vm` context and direct runtime
 smoke tests. CI runs Node 18, 20, 22, 24 and 26 plus Bun and Deno.
 

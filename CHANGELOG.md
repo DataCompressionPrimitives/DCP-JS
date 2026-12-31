@@ -4,6 +4,18 @@ All notable changes to DCP-JS are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.3.0] - 2026
+
+### Added
+- Complete fixture-backed examples ported from the Java reference: DNA,
+  PNG decode/write, JPEG, JPEG 2000, LVQ, MP3 audio, MP4/VVC/next-gen video,
+  audio/radio, shared-dictionary telemetry, codec showcase, teapot mesh/splat/
+  graph/fountain, event-camera Morton, tensor-train and SIREN.
+- Public dataset fixtures copied to `examples/resources/public/`, with
+  attribution README.
+- Example TypeScript compilation to `dist/examples` and fixture-backed tests
+  under `test/examples_*.test.ts`; all 250 tests pass.
+
 ## [0.2.0] - 2026
 
 ### Added

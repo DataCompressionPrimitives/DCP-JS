@@ -22,7 +22,7 @@ DCP-JS mirrors the DCP streaming model in TypeScript:
 ```text
 src/bit/          Bit, BitBuffer, metrics, codec contracts, support helpers
 src/io/           BitInputStream/BitOutputStream and impl streams
-src/entropy/      EntropyUtil (entropy models next)
+src/entropy/      entropy models and latent codecs
 src/codec/        HuffmanCodec and prefix-code support
 src/primitives/   fixed/variable integer codes, decimal, big integers
 src/util/         numeric, bit, ZigZag and Mix64 helpers
@@ -37,7 +37,7 @@ scripts/          build, staging and documentation helpers
 |---|---|
 | `npm run build` | `dist/esm`, `dist/cjs`, `dist/umd/dcp.js`, `dist/types` |
 | `npm test` | Builds and runs all Node tests |
-| `npm run test:coverage` | c8 gate: 97% lines, 94% branches, 97% functions (current: 97.12% / 95.06%) |
+| `npm run test:coverage` | c8 gate: 97% lines, 94% branches, 97% functions (current: 97.15% / 95.18%) |
 | `npm run docs:api` | TypeDoc HTML in `site/api` |
 | `npm run docs:site` | Builds packages, TypeDoc and copies UMD into `site/umd` |
 | `npm run pack:github` | Stages `@DataCompressionPrimitives/dcp-js` for GitHub Packages |

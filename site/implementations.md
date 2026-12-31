@@ -24,4 +24,4 @@ package root and documented in the [API Reference](api/).
 | Integrity | Implemented | Configurable CRC and SHA-256 |
 | Domain primitives | Implemented | Signal transforms, lossy, specialized, graphics, video, audio and radio |
 | Runtime compatibility | Implemented | Node 18?26, Bun, Deno, ES5 UMD browsers, ESM and CommonJS |
-| Fixture-backed examples | Planned | Port Java example workflows and public dataset fixtures |
+| Fixture-backed examples | Implemented | All Java example workflows, public dataset fixtures and fixture-backed tests under `examples/` and `test/examples_*.test.ts` |

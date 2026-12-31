@@ -14,8 +14,8 @@ browser UMD bundle and TypeScript declarations, with no runtime dependencies and
 no Node-specific APIs.
 
 [Installing](install.html) | [Developing](develop.html) |
-[Implementations](implementations.html) | [API Reference](api/) |
-[License](license.html)
+[Examples](examples.html) | [Implementations](implementations.html) |
+[API Reference](api/) | [License](license.html)
 
 ## Quick start
 
@@ -86,8 +86,8 @@ I/O, all integer/decimal/big-integer primitives, entropy models, statistical
 and dictionary/columnar codecs, containers, symbols, succinct structures,
 transforms, integrity and the signal, lossy, specialized, graphics, video,
 audio and radio domain packages. Fixture-backed examples and the public
-dataset fixture set are the next porting phase; see
-[Implementations](implementations.html) for the status table.
+dataset fixtures are implemented under `examples/`; see
+[Examples](examples.html) and [Implementations](implementations.html).
 
 ## License
 

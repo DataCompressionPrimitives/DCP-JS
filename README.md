@@ -95,8 +95,8 @@ Each release attaches `dcp-js-<version>.tgz`, `dcp.js` (ES5 UMD browser bundle),
 `dcp.js.map` and `checksums.txt`:
 
 ```sh
-npm install https://github.com/DataCompressionPrimitives/DCP-JS/releases/download/v0.2.0/dcp-js-0.2.0.tgz
-# or download and: npm install ./dcp-js-0.2.0.tgz
+npm install https://github.com/DataCompressionPrimitives/DCP-JS/releases/download/v0.3.0/dcp-js-0.3.0.tgz
+# or download and: npm install ./dcp-js-0.3.0.tgz
 ```
 
 Release tarballs keep the unscoped package name `dcp-js`; GitHub Packages
@@ -107,8 +107,8 @@ installs use the scoped name `@DataCompressionPrimitives/dcp-js`.
 ```sh
 npm ci
 npm run build             # dist/esm, dist/cjs, dist/umd/dcp.js, dist/types
-npm pack                  # creates dcp-js-0.2.0.tgz
-npm install ./dcp-js-0.2.0.tgz
+npm pack                  # creates dcp-js-0.3.0.tgz
+npm install ./dcp-js-0.3.0.tgz
 npm run pack:github       # stages @DataCompressionPrimitives/dcp-js in build/github-package
 ```
 
@@ -197,8 +197,8 @@ The build always compiles with `target: ES5` and the ES5 standard library, so no
 ES2015+ runtime feature can leak into the legacy bundle. Tests cover Node ESM,
 Node CommonJS, and the UMD browser global in a clean `vm` context. The coverage
 gate requires at least 97% lines, 94% branches, 97% functions, and 97%
-statements; current coverage is 97.12% lines, 95.06% branches and 97.09%
-functions across 214 tests. Remaining uncovered statements are defensive error
+statements; current coverage is 97.15% lines, 95.18% branches and 97.25%
+functions across 250 tests. Remaining uncovered statements are defensive error
 paths.
 
 ## Current scope
@@ -223,7 +223,8 @@ TypeScript:
 - **Domain packages:** signal, lossy, specialized, graphics, video, audio and
   radio primitives
 
-Fixture-backed examples and the public fixture set are the next porting phase.
+Fixture-backed examples and the public fixture set are implemented under
+`examples/` and `test/examples_*.test.ts`; see [examples/README.md](examples/README.md).
 
 ## Releases
 
